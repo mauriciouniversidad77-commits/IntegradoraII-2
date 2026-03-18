@@ -1,0 +1,148 @@
+<ion-app>
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Contenido principal -->
+  <div class="ion-page" id="main-content">
+    <app-header></app-header>
+    <ion-content class="ion-padding">
+      <h2>Salones</h2>
+      <p>Listado actual de espacios académicos</p>
+
+      <ion-grid>
+        <ion-row>
+          <!-- Tarjeta Salones Activos -->
+          <ion-col size="12">
+            <ion-card class="metric-card activos">
+              <ion-card-header>
+                <ion-card-title>Salones Activos</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <div class="card-line">
+                  <h2>{{ salonesActivos }}</h2>
+                  <ion-icon name="checkmark-circle-outline" color="success" style="font-size: 32px;"></ion-icon>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <!-- Tarjeta Salones Inactivos -->
+          <ion-col size="12">
+            <ion-card class="metric-card inactivos">
+              <ion-card-header>
+                <ion-card-title>Salones Inactivos</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <div class="card-line">
+                  <h2>{{ salonesInactivos }}</h2>
+                  <ion-icon name="pause-circle-outline" color="warning" style="font-size: 32px;"></ion-icon>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <!-- Tabla -->
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Edificio</th>
+            <th>Nombre</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let salon of salones">
+            <td>{{ salon.edificio }}</td>
+            <td>{{ salon.nombre }}</td>
+            <td>
+              <ion-icon name="eye-outline" color="success" (click)="abrirModal(salon)"></ion-icon>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Modal -->
+      <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarModal()">
+        <ng-template>
+          <ion-header>
+            <ion-toolbar>
+              <ion-title>
+                <ion-icon name="alert-circle-outline"></ion-icon>
+                Detalles del Salón
+              </ion-title>
+                            <ion-buttons slot="end">
+                <ion-button (click)="cerrarModal()">
+                  <ion-icon name="close-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+              
+            </ion-toolbar>
+          </ion-header>
+
+          <ion-content class="ion-padding">
+            <ion-card>
+              <ion-card-header>
+                <ion-icon name="business-outline"></ion-icon>
+                Información General
+              </ion-card-header>
+              
+              <ion-card-content>
+                <p><strong>Nombre:</strong> {{ detalleSalon[0]?.nombre }}</p>
+                <p><strong>Tipo:</strong> {{ detalleSalon[0]?.tipo }}</p>
+                <p><strong>Capacidad:</strong> {{ detalleSalon[0]?.capacidad }} personas</p>
+                <p><strong>Estatus:</strong> {{ detalleSalon[0]?.estatus }}</p>
+              </ion-card-content>
+            </ion-card>
+            
+            <ion-card>
+              <ion-card-header>
+                <ion-icon name="location-outline"></ion-icon>
+                Ubicación
+              </ion-card-header>
+              
+              <ion-card-content>
+                <p><strong>Edificio:</strong> {{ detalleSalon[0]?.edificio }}</p>
+                <p><strong>Ubicación:</strong> {{ detalleSalon[0]?.ubicacionEdificio }}</p>
+                <p><strong>Pisos:</strong> {{ detalleSalon[0]?.pisosEdificio }}</p>
+                <p><strong>División:</strong> {{ detalleSalon[0]?.divisionAcademica }}</p>
+              </ion-card-content>
+            </ion-card>
+            
+            <ion-card>
+              <ion-card-header>
+                <ion-icon name="cube-outline"></ion-icon>
+                Mobiliario del Salón
+              </ion-card-header>
+              
+              <ion-card-content>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col><strong>Tipo</strong></ion-col>
+                    <ion-col><strong>Total</strong></ion-col>
+                    <ion-col><strong>Disponibles</strong></ion-col>
+                    <ion-col><strong>En Uso</strong></ion-col>
+                  </ion-row>
+                  <ion-row *ngFor="let item of detalleSalon">
+                    <ion-col>{{ item.tipoMobiliario }}</ion-col>
+                    <ion-col>{{ item.totalMobiliario }}</ion-col>
+                    <ion-col>{{ item.disponibles }}</ion-col>
+                    <ion-col>{{ item.enUso }}</ion-col>
+                  </ion-row>
+                  <ion-row>
+                    <ion-col><strong>TOTALES</strong></ion-col>
+                    <ion-col>{{ totales.general }}</ion-col>
+                    <ion-col>{{ totales.disponible }}</ion-col>
+                    <ion-col>{{ totales.enUso }}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-content>
+            </ion-card>
+            
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+    </ion-content>
+  </div>
+</ion-app>

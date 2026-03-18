@@ -1,0 +1,32 @@
+/* Estilos para el Header compacto */
+
+ion-toolbar {
+  --background: #ffffff;
+  height: 65px;
+}
+
+.logo-wrapper {
+  margin-left: 8px; /* Separación del botón de hamburguesa */
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 35px; /* Tamaño pequeño y discreto */
+  width: auto;
+  object-fit: contain;
+}
+
+.user-button {
+  --background: #3851b5; /* El azul que usas */
+  --color: #ffffff;
+  --border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 2px 8px rgba(56, 81, 181, 0.3);
+}
+
+/* Para que el icono dentro del botón no se vea gigante */
+ion-icon {
+  font-size: 20px;
+}

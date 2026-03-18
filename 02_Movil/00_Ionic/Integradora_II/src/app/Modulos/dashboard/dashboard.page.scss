@@ -1,0 +1,81 @@
+.bg-light {
+  --background: #f8f9fa;
+}
+
+/* Grid de 2x2 para tarjetas y accesos */
+.tarjetas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tarjeta-item {
+  flex: 0 0 calc(50% - 5px);
+  max-width: calc(50% - 5px);
+}
+
+.custom-card {
+  padding: 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Tarjetas de Accesos Rápidos */
+.acceso-card {
+  padding: 10px;
+  .icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 8px;
+    font-size: 1.1rem;
+  }
+  .small-text {
+    font-size: 0.8rem;
+  }
+}
+
+/* Colores */
+.text-success {
+  color: #198754 !important;
+}
+.text-purple {
+  color: #6f42c1 !important;
+}
+.text-orange {
+  color: #fd7e14 !important;
+}
+.text-primary {
+  color: #0d6efd !important;
+}
+.text-pink {
+  color: #d63384 !important;
+}
+
+.bg-success-light {
+  background-color: #d1e7dd !important;
+}
+.bg-purple-light {
+  background-color: #e0cffc !important;
+}
+.bg-orange-light {
+  background-color: #ffe5d0 !important;
+}
+.bg-pink-light {
+  background-color: #f8d7da !important;
+}
+
+.custom-input {
+  --background: #f8f9fa;
+  --padding-start: 10px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}

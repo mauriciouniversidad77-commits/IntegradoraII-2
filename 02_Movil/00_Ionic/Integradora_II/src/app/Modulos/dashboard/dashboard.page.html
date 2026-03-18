@@ -1,0 +1,125 @@
+<ion-header class="ion-no-border">
+  <app-header></app-header>
+</ion-header>
+
+<ion-content class="ion-padding bg-light">
+  <div class="d-flex flex-column ion-margin-bottom text-center">
+    <h2 class="fw-bold ion-no-margin text-dark">Dashboard</h2>
+    <small class="text-secondary">Bienvenido al Sistema UTL</small>
+  </div>
+
+  <div class="tarjetas-grid ion-margin-bottom">
+    <div class="tarjeta-item" *ngFor="let metrica of metricas">
+      <ion-card class="custom-card ion-no-margin shadow-sm border-light">
+        <p class="text-secondary small fw-semibold ion-no-margin">
+          {{ metrica.titulo }}
+        </p>
+        <div class="card-bottom mt-2">
+          <h2 class="fw-bold ion-no-margin" [ngClass]="metrica.colorClass">
+            {{ metrica.valor }}
+          </h2>
+          <ion-icon
+            [name]="metrica.icono"
+            [ngClass]="metrica.colorClass"
+            class="fs-3"
+          ></ion-icon>
+        </div>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- <h5 class="fw-bold text-secondary ion-margin-top ion-margin-bottom">
+    Accesos Rápidos
+  </h5> -->
+  <div class="tarjetas-grid ion-margin-bottom">
+    <div class="tarjeta-item" *ngFor="let acceso of accesos">
+      <ion-card
+        button
+        [routerLink]="acceso.link"
+        class="acceso-card ion-no-margin shadow-sm"
+      >
+        <div class="d-flex align-items-center">
+          <div class="icon-box" [ngClass]="[acceso.bgClass, acceso.colorClass]">
+            <ion-icon [name]="acceso.icono"></ion-icon>
+          </div>
+          <span class="fw-bold text-dark small-text">{{ acceso.nombre }}</span>
+        </div>
+      </ion-card>
+    </div>
+  </div>
+
+  <h5 class="fw-bold ion-margin-top ion-margin-bottom">Actividad Reciente</h5>
+  <ion-list class="bg-white rounded shadow-sm ion-no-padding">
+    <ion-item
+      *ngFor="let act of actividades"
+      button
+      (click)="abrirModal(act)"
+      lines="full"
+    >
+      <ion-label class="ion-text-wrap">
+        <h3 class="fw-bold text-dark mb-1">{{ act.titulo }}</h3>
+        <p class="text-secondary mb-0">{{ act.descripcion }}</p>
+      </ion-label>
+      <ion-note slot="end" class="small">{{ act.tiempoTranscurrido }}</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <ion-modal
+    [isOpen]="isModalOpen"
+    (didDismiss)="cerrarModal()"
+    initialBreakpoint="0.65"
+    [breakpoints]="[0, 0.65, 0.9]"
+  >
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar>
+          <ion-title class="fw-bold">Detalles de Actividad</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModal()"
+              ><ion-icon name="close" color="dark"></ion-icon
+            ></ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <div class="mb-3">
+          <label class="text-muted small mb-1">Usuario Responsable</label>
+          <ion-input
+            readonly
+            [value]="actividadSeleccionada.autor"
+            class="custom-input"
+          ></ion-input>
+        </div>
+        <div class="mb-3">
+          <label class="text-muted small mb-1">Tipo de Movimiento</label>
+          <ion-input
+            readonly
+            [value]="actividadSeleccionada.titulo"
+            class="custom-input"
+          ></ion-input>
+        </div>
+        <div class="mb-3">
+          <label class="text-muted small mb-1">Detalle del Registro</label>
+          <ion-textarea
+            readonly
+            [value]="actividadSeleccionada.descripcion"
+            [autoGrow]="true"
+            class="custom-input"
+          ></ion-textarea>
+        </div>
+        <div class="mb-4">
+          <label class="text-muted small mb-1">Fecha y Hora</label>
+          <ion-input
+            readonly
+            [value]="actividadSeleccionada.fecha"
+            class="custom-input"
+          ></ion-input>
+        </div>
+        <ion-button expand="block" color="dark" (click)="cerrarModal()"
+          >Cerrar Detalles</ion-button
+        >
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

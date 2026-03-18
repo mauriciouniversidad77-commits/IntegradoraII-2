@@ -1,0 +1,9 @@
+ion-menu {
+  --width: 280px;
+  height: 100vh !important; /* Fuerza altura completa de la pantalla */
+
+  ion-content {
+    --background: #ffffff;
+    height: 100%;
+  }
+}

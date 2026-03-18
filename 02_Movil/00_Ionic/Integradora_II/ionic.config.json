@@ -1,0 +1,7 @@
+{
+  "name": "Integradora_II",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

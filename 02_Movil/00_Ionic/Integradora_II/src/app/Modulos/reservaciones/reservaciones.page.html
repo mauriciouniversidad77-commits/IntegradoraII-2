@@ -1,0 +1,147 @@
+<ion-app>
+  <app-sidebar></app-sidebar>
+
+  <!-- Contenido principal -->
+  <div class="ion-page" id="main-content">
+    <app-header></app-header>
+
+    <ion-content class="ion-padding">
+      <h2>Gestión de Reservas</h2>
+      <p>Administración de registros (Edificio D - TICs)</p>
+
+      <ion-button class="ion-margin-bottom" color="primary" expand="block" (click)="abrirModal()">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Nueva Reservación
+      </ion-button>
+
+      <!-- Métricas -->
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="4">
+            <ion-card class="metric-card">
+              <ion-card-header>
+                <ion-card-title>Total Reservas</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <div class="card-line">
+                  <h2 style="color: #3b82f6;">{{ totalReservas }}</h2>
+                  <ion-icon name="calendar-outline" color="primary"></ion-icon>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="12" size-md="4">
+            <ion-card class="metric-card">
+              <ion-card-header>
+                <ion-card-title>Pendientes</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <div class="card-line">
+                  <h2 style="color: #eab308;">{{ pendientes }}</h2>
+                  <ion-icon name="time-outline" color="warning"></ion-icon>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="12" size-md="4">
+            <ion-card class="metric-card">
+              <ion-card-header>
+                <ion-card-title>Activas</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <div class="card-line">
+                  <h2 style="color: #22c55e;">{{ activas }}</h2>
+                  <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <!-- Tabla de Reservaciones -->
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Matrícula</th>
+            <th>Salón</th>
+            <th>Fecha</th>
+            <th>Estatus</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let res of reservaciones">
+            <td>{{ res.matricula }}</td>
+            <td><strong>{{ res.salon }}</strong></td>
+            <td>{{ res.fecha }}</td>
+            <td>
+              <ion-chip [color]="getBadgeColor(res.estatus)">
+                <ion-label>{{ res.estatus }}</ion-label>
+              </ion-chip>
+            </td>
+            <td>
+              <ion-icon 
+                *ngIf="res.estatus === 'PENDIENTE' || res.estatus === 'ACTIVO'"
+                name="close-circle" 
+                color="danger"
+                (click)="cancelarReserva(res.id)">
+              </ion-icon>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Modal Nueva Reservación -->
+      <ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarModal()">
+        <ng-template>
+          <ion-header>
+            <ion-toolbar>
+              <ion-title>
+                <ion-icon name="add-circle-outline"></ion-icon>
+                Nueva Reservación
+              </ion-title>
+              <ion-buttons slot="end">
+                <ion-button (click)="cerrarModal()">
+                  <ion-icon name="close-outline"></ion-icon>
+                </ion-button>
+              </ion-buttons>
+            </ion-toolbar>
+          </ion-header>
+
+          <ion-content class="ion-padding">
+            <ion-card>
+              <ion-card-header>
+                <ion-icon name="document-text-outline"></ion-icon> Datos de Solicitud
+              </ion-card-header>
+              <ion-card-content>
+                <ion-item>
+                  <ion-label position="stacked">Matrícula / Usuario</ion-label>
+                  <ion-input [(ngModel)]="nuevaReserva.matricula"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="stacked">Edificio</ion-label>
+                  <ion-input [(ngModel)]="nuevaReserva.edificio"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="stacked">Salón / Espacio</ion-label>
+                  <ion-input [(ngModel)]="nuevaReserva.salon"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="stacked">Fecha de Reserva</ion-label>
+                  <ion-input type="date" [(ngModel)]="nuevaReserva.fecha"></ion-input>
+                </ion-item>
+              </ion-card-content>
+            </ion-card>
+
+            <ion-button expand="block" color="success" (click)="guardarReserva()">
+              Confirmar y Guardar
+            </ion-button>
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+    </ion-content>
+  </div>
+</ion-app>

@@ -1,0 +1,140 @@
+<ion-app>
+  <app-sidebar></app-sidebar>
+
+  <div class="ion-page" id="main-content">
+    <app-header></app-header>
+
+    <ion-content class="ion-padding background-gray">
+      <div class="header-section">
+        <div>
+          <h1 class="main-title">Préstamos</h1>
+          <p class="sub-title">Estado actual de todos los recursos prestados en la división</p>
+        </div>
+        <ion-button color="dark" class="btn-nuevo">
+          <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+          Nuevo Préstamo
+        </ion-button>
+      </div>
+
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6" size-md="3">
+            <ion-card class="stat-card">
+              <ion-card-content>
+                <div class="stat-header">
+                  <span>Total Prestamos</span>
+                  <ion-icon name="cube-outline" color="primary"></ion-icon>
+                </div>
+                <h2 class="stat-value blue-text">15</h2>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <ion-card class="stat-card">
+              <ion-card-content>
+                <div class="stat-header">
+                  <span>En Uso</span>
+                  <ion-icon name="time-outline" color="warning"></ion-icon>
+                </div>
+                <h2 class="stat-value orange-text">6</h2>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <ion-card class="stat-card">
+              <ion-card-content>
+                <div class="stat-header">
+                  <span>Disponibles</span>
+                  <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+                </div>
+                <h2 class="stat-value green-text">7</h2>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <ion-card class="stat-card">
+              <ion-card-content>
+                <div class="stat-header">
+                  <span>Atrasados</span>
+                  <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+                </div>
+                <h2 class="stat-value red-text">2</h2>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-card class="filter-card">
+        <ion-card-content>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="12" size-md="3">
+              <ion-label>Prestamo</ion-label>
+              <ion-item lines="outline">
+                <ion-select value="todos">
+                  <ion-select-option value="todos">Todos los prestamos</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+            <ion-col size="12" size-md="3">
+              <ion-label>Categoría</ion-label>
+              <ion-item lines="outline">
+                <ion-select value="todos">
+                  <ion-select-option value="todos">Todos</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+            <ion-col size="12" size-md="3">
+              <ion-label>Estado</ion-label>
+              <ion-item lines="outline">
+                <ion-select value="todos">
+                  <ion-select-option value="todos">Todos</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+            <ion-col size="12" size-md="3" class="ion-text-end">
+              <ion-button color="dark" expand="block" class="btn-filtrar">
+                <ion-icon slot="start" name="funnel-outline"></ion-icon>
+                Filtrar
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="table-container">
+        <div class="scrollable-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Matricula</th>
+                <th>Mobiliario</th>
+                <th>Fecha Salida</th>
+                <th>Fecha Devolucion</th>
+                <th>Estado</th>
+                <th>Observaciones</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>2024COR02</b></td>
+                <td>MOB002</td>
+                <td>2024-05-02 10:00:00</td>
+                <td>2024-05-05 09:30:00</td>
+                <td><ion-badge color="success">Devuelto</ion-badge></td>
+                <td>Mesa plegable para evento</td>
+                <td>
+                  <ion-button fill="outline" size="small"><ion-icon name="create-outline"></ion-icon></ion-button>
+                  <ion-button fill="outline" color="danger" size="small"><ion-icon name="trash-outline"></ion-icon></ion-button>
+                  <ion-button fill="outline" color="success" size="small"><ion-icon name="eye-outline"></ion-icon></ion-button>
+                </td>
+              </tr>
+              </tbody>
+          </table>
+        </div>
+      </ion-card>
+
+    </ion-content>
+  </div>
+</ion-app>

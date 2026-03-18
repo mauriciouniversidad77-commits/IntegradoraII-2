@@ -1,0 +1,161 @@
+.content-white { --background: #ffffff; }
+
+// Header y Navegación
+.header-white-utl {
+  --background: #ffffff;
+  height: 85px;
+  border-bottom: 1px solid #eef0f2;
+}
+
+.logo-header-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 5px;
+  .logo-img-small { width: 35px; }
+  .logo-text-group {
+    h6 { margin: 0; font-size: 0.9rem; color: #000; font-weight: 700; }
+    small { font-size: 0.7rem; color: #888; }
+  }
+}
+
+.search-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  .search-box {
+    background: #f1f3f4;
+    border-radius: 8px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    input { border: none; background: transparent; outline: none; width: 100%; color: #5f6368; }
+  }
+}
+
+.user-meta {
+  text-align: right;
+  margin-right: 15px;
+  .name { margin: 0; font-weight: 600; font-size: 0.9rem; color: #000; }
+  .role { margin: 0; font-size: 0.75rem; color: #888; }
+}
+
+.avatar-box {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(145deg, #444fc2 0%, #2a2155 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+}
+
+// Contenido de Gestión
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 25px 0;
+  .main-title { font-size: 1.8rem; font-weight: 700; color: #000; margin: 0; }
+  .sub-title { font-size: 0.9rem; color: #6c757d; margin: 0; }
+}
+
+.btn-utl-primary {
+  --background: #2a2155;
+  --border-radius: 8px;
+  height: 45px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+// Indicadores
+.stats-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  .stat-card {
+    flex: 1;
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid #eef0f2;
+    border-radius: 10px;
+    padding: 15px;
+    &.border-warning { border-bottom: 4px solid #ffc107; }
+    &.border-success { border-bottom: 4px solid #198754; }
+    &.border-danger { border-bottom: 4px solid #dc3545; }
+    &.border-primary { border-bottom: 4px solid #2a2155; }
+    .label { font-size: 0.8rem; color: #666; font-weight: 600; margin-bottom: 8px; }
+    .value-row { display: flex; justify-content: space-between; align-items: center; .value { font-size: 1.5rem; font-weight: 700; } }
+  }
+}
+
+// Filtros
+.filter-section-utl {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 25px;
+  border: 1px solid #eef0f2;
+  .filter-label { font-size: 0.8rem; font-weight: 600; color: #495057; display: block; margin-bottom: 5px; }
+  .filter-select { background: white; border: 1px solid #ced4da; border-radius: 5px; height: 40px; margin-bottom: 10px; }
+  .filter-buttons { display: flex; gap: 10px; .btn-filter { --background: #2a2155; flex: 1; margin: 0; } }
+}
+
+// TABLA RESPONSIVA (SOLUCIÓN)
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto; // Permite el scroll lateral
+  border-radius: 10px;
+  border: 1px solid #eef0f2;
+}
+
+.table-container-utl {
+  min-width: 850px; // Evita que las columnas se amontonen
+  background: #ffffff;
+}
+
+.table-header-mock {
+  background-color: #f8f9fa;
+  padding: 12px 0;
+  border-bottom: 2px solid #eef0f2;
+  font-size: 0.9rem;
+}
+
+.table-row-mock {
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f3f4;
+  font-size: 0.85rem;
+  &.row-even { background-color: #fafbfc; }
+  .text-truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+// Badges
+.badge-utl {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 90px;
+}
+
+.prio-critica { background: #fee2e2; color: #dc2626; }
+.prio-alta    { background: #fef3c7; color: #d97706; }
+.prio-media   { background: #dcfce7; color: #16a34a; }
+.prio-baja    { background: #e0f2fe; color: #0284c7; }
+
+.status-pendiente      { background: #fff7ed; color: #ea580c; border: 1px solid #fdba74; }
+.status-solucionado     { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+.status-bajadefinitiva { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+.text-warning { color: #ffc107; }
+.text-success { color: #198754; }
+.text-danger { color: #dc3545; }
+.text-primary { color: #2a2155; }
